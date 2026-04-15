@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conner Cook - Riddle Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e7f4ff 0%, #ffffff 100%);
+      color: #1a2930;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .app-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(19, 69, 110, 0.15);
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      margin: 1rem;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #1565c0;
+    }
+    .riddle-text {
+      font-size: 1.15rem;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+    }
+    .button-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    .primary-btn {
+      background: #1565c0;
+      color: white;
+    }
+    .secondary-btn {
+      background: #f1f5f9;
+      color: #1a2930;
+    }
+    .answer-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #f0f7ff;
+      border: 1px solid #dbeafe;
+      display: none;
+    }
+    a {
+      color: #1565c0;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-card">
+    <h1>Basketball Riddle Generator</h1>
+    <p>See a new basketball-themed riddle and reveal the answer when you are ready.</p>
+    <div id="riddle" class="riddle-text"></div>
+    <div class="button-row">
+      <button class="primary-btn" id="newRiddleButton">New Riddle</button>
+      <button class="secondary-btn" id="showAnswerButton">Show Answer</button>
+    </div>
+    <div id="answerBox" class="answer-box"></div>
+    <p style="margin-top:1.5rem;">Return to the <a href="scratch.html">Scratch Page</a>.</p>
+  </div>
+
+  <script>
+    const riddles = [
+      { question: 'I bounce and I fly, through the air I soar. I go through the hoop, and the crowd roars.', answer: 'A basketball' },
+      { question: 'I stand tall on the court, with a net at my top. Players jump high to score in me, and make the points stop.', answer: 'A basketball hoop' },
+      { question: 'I am worn on the feet, with laces or straps. I help players run fast and make quick dunks and snaps.', answer: 'Basketball shoes' },
+      { question: 'I am the area where the game is played, with lines and zones marked. Teams compete here, and points are scored.', answer: 'The basketball court' }
+    ];
+
+    const riddleElement = document.getElementById('riddle');
+    const answerBox = document.getElementById('answerBox');
+    const newRiddleButton = document.getElementById('newRiddleButton');
+    const showAnswerButton = document.getElementById('showAnswerButton');
+
+    function pickRandomRiddle() {
+      const index = Math.floor(Math.random() * riddles.length);
+      const selected = riddles[index];
+      riddleElement.textContent = selected.question;
+      answerBox.textContent = selected.answer;
+      answerBox.style.display = 'none';
+    }
+
+    newRiddleButton.addEventListener('click', pickRandomRiddle);
+    showAnswerButton.addEventListener('click', () => {
+      answerBox.style.display = 'block';
+    });
+
+    pickRandomRiddle();
+  </script>
+</body>
+</html>
